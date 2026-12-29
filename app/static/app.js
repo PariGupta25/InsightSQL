@@ -28,6 +28,7 @@ const els = {
   analyzeForm: document.getElementById("analyze-form"),
   questionInput: document.getElementById("question-input"),
   analyzeBtn: document.getElementById("analyze-btn"),
+  questionError: document.getElementById("question-error"),
 
   loadingCard: document.getElementById("loading-card"),
   resultsSection: document.getElementById("results-section"),
@@ -525,11 +526,14 @@ async function fetchDataset() {
 async function runAnalysis(questionText) {
   const question = (questionText ?? els.questionInput.value).trim();
   if (!question) {
+    els.questionError.textContent = "Please enter a business question about your dataset.";
+    els.questionError.classList.remove("hidden");
     showToast("Please enter a business question.", true);
     return;
   }
 
   els.analyzeBtn.disabled = true;
+  els.questionError.classList.add("hidden");
   els.loadingCard.classList.remove("hidden");
 
   try {
@@ -542,7 +546,9 @@ async function runAnalysis(questionText) {
     if (!res.ok) throw new Error(data.detail || "Analysis failed.");
     renderResults(data);
   } catch (err) {
-    showToast(err.message || "Analysis error", true);
+    els.questionError.textContent = err.message || "Invalid question.";
+    els.questionError.classList.remove("hidden");
+    showToast("Please ask a valid dataset question.", true);
   } finally {
     els.loadingCard.classList.add("hidden");
     els.analyzeBtn.disabled = false;

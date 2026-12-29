@@ -7,6 +7,7 @@ import io
 import json
 import math
 import os
+import re
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -166,6 +167,88 @@ def _build_dataset_payload() -> Dict[str, Any]:
     )
 
 
+_DOMAIN_KEYWORDS = {
+    "churn", "churned", "churning", "attrition", "retain", "retention", "leave", "leaving",
+    "cancel", "canceled", "cancelled", "customer", "customers", "subscriber", "subscribers",
+    "user", "users", "segment", "segments", "contract", "contracts", "plan", "plans",
+    "tenure", "revenue", "charge", "charges", "bill", "billing", "monthly", "total",
+    "price", "pricing", "cost", "risk", "risky", "priority", "prioritize", "highest",
+    "lowest", "most", "least", "compare", "comparison", "affect", "impact", "driver",
+    "drivers", "reason", "reasons", "why", "which", "rate", "rates", "count", "average",
+    "avg", "sum", "trend", "trends", "group", "category", "distribution", "breakdown",
+    "payment", "internet", "service", "support", "ticket", "tickets", "region", "senior",
+    "partner", "dependent", "dependents", "gender", "phone", "streaming", "security",
+    "backup", "device", "paperless", "data", "dataset", "column", "loyal", "loyalty",
+}
+
+
+def _is_gibberish_token(word: str) -> bool:
+    """Detects random keyboard mash tokens like 'asdfghjkl' or 'qqqqq'."""
+    if len(word) < 5:
+        return False
+    # Repeated single character
+    if len(set(word)) <= 2:
+        return True
+    # No vowels in a long word
+    if not re.search(r"[aeiouy]", word):
+        return True
+    # Very long consonant cluster (5+ consonants in a row)
+    if re.search(r"[^aeiouy]{6,}", word):
+        return True
+    return False
+
+
+def _validate_business_question(question: str, profile: Dict[str, Any]) -> Optional[str]:
+    """
+    Validates that the user's question is meaningful and relevant to the active dataset.
+    Returns an error message string if invalid, or None if valid.
+    """
+    cleaned = question.strip()
+    if not cleaned:
+        return "Please enter a business question about your dataset."
+
+    tokens = re.findall(r"[a-zA-Z]+", cleaned.lower())
+    if not tokens:
+        return "Invalid question: please ask using words related to your dataset (for example: \"Which contract type has the highest churn?\")."
+
+    # Build set of actual dataset column tokens
+    col_names = list((profile.get("columns_summary") or {}).keys())
+    col_tokens = set()
+    for col in col_names:
+        # Split camelCase and separators
+        parts = re.findall(r"[a-zA-Z]+", re.sub(r"([a-z])([A-Z])", r"\1 \2", col).lower())
+        col_tokens.update(parts)
+
+    valid_vocab = _DOMAIN_KEYWORDS | col_tokens
+
+    # Reject single gibberish/short inputs that aren't meaningful
+    if len(cleaned) < 4 or (len(tokens) == 1 and tokens[0] not in valid_vocab):
+        return (
+            "That doesn't look like a valid data question. "
+            "Try asking something like \"Which contract type has the highest churn?\" or \"Does tenure affect churn?\""
+        )
+
+    # Check if majority of long tokens are gibberish
+    long_tokens = [t for t in tokens if len(t) >= 5]
+    if long_tokens and sum(1 for t in long_tokens if _is_gibberish_token(t)) / len(long_tokens) >= 0.5:
+        return (
+            "Your question appears to contain unrecognizable text. "
+            "Please ask a clear question about your dataset (e.g., \"Which segment has the highest revenue risk?\")."
+        )
+
+    # Ensure question has at least one token matching analytics terms or dataset columns
+    has_relevant_term = any(t in valid_vocab for t in tokens)
+    if not has_relevant_term:
+        sample_cols = ", ".join(col_names[:6])
+        return (
+            "This question doesn't appear to relate to your active dataset. "
+            f"Try asking about columns such as: {sample_cols} — "
+            "for example: \"Which contract type has the highest churn?\""
+        )
+
+    return None
+
+
 class AnalyzeRequest(BaseModel):
     question: str
 
@@ -290,12 +373,13 @@ def set_api_key(payload: ApiKeyRequest):
 @app.post("/api/analyze")
 def analyze_data(payload: AnalyzeRequest):
     question = payload.question.strip()
-    if not question:
-        raise HTTPException(status_code=400, detail="Please enter a business question to analyze.")
-
     _ensure_dataset_loaded()
     active_df: pd.DataFrame = _state["active_df"]
     profile: Dict[str, Any] = _state["profile"]
+
+    validation_error = _validate_business_question(question, profile)
+    if validation_error:
+        raise HTTPException(status_code=400, detail=validation_error)
 
     try:
         # 1. Plan
