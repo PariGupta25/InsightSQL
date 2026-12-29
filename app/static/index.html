@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InsightSQL — Verified SQL Business Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Workspace controls">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="12" width="4" height="9" rx="1.2" fill="white" fill-opacity="0.72" />
+            <rect x="10" y="7" width="4" height="14" rx="1.2" fill="white" fill-opacity="0.88" />
+            <rect x="17" y="3" width="4" height="18" rx="1.2" fill="white" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="brand-title">InsightSQL</h2>
+          <p class="brand-subtitle">Verified Analytics Engine</p>
+        </div>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="section-label">Data Source</div>
+        <div class="segmented-control" role="radiogroup" aria-label="Choose data source">
+          <label class="segment-option">
+            <input type="radio" name="data-source" value="sample" checked />
+            <span>Sample Data</span>
+          </label>
+          <label class="segment-option">
+            <input type="radio" name="data-source" value="upload" />
+            <span>Upload CSV</span>
+          </label>
+        </div>
+
+        <div id="upload-panel" class="upload-panel hidden">
+          <label class="file-drop" for="csv-file-input">
+            <span class="file-drop-icon" aria-hidden="true">↑</span>
+            <span id="file-label-text">Select a .csv file</span>
+            <span class="file-drop-hint">Processed locally in memory</span>
+            <input id="csv-file-input" type="file" accept=".csv,text/csv" />
+          </label>
+          <button id="upload-btn" class="btn btn-secondary btn-full" type="button" disabled>
+            Load CSV Dataset
+          </button>
+        </div>
+
+        <div class="active-source-card">
+          <span class="active-dot" aria-hidden="true"></span>
+          <div class="active-source-text">
+            <span class="active-source-label">Active Dataset</span>
+            <strong id="active-dataset-name">Loading…</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="section-label">AI Reasoning Engine</div>
+        <label class="input-label" for="api-key-input">Gemini API Key <span class="optional-tag">Optional</span></label>
+        <div class="key-row">
+          <input
+            id="api-key-input"
+            class="text-input"
+            type="password"
+            placeholder="AIza…"
+            autocomplete="off"
+          />
+          <button id="save-key-btn" class="btn btn-secondary" type="button">Apply</button>
+        </div>
+        <div id="llm-status-pill" class="status-pill status-offline">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="llm-status-text">Offline / Deterministic Mode</span>
+        </div>
+        <p class="sidebar-hint">
+          Leave blank for built-in deterministic SQL planning, or add a Gemini key for live LLM reasoning.
+        </p>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="footer-meta">
+          <span>DuckDB · Plotly · FastAPI</span>
+          <a href="/docs" target="_blank" rel="noopener" class="footer-link">API Docs ↗</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="page-header">
+        <div>
+          <div class="eyebrow">Business Intelligence Workspace</div>
+          <h1 class="main-title">InsightSQL</h1>
+          <p class="main-subtitle">Ask plain-English questions. Get verified DuckDB SQL, interactive charts, and executive recommendations.</p>
+        </div>
+        <div class="header-actions">
+          <span id="header-dataset-badge" class="header-badge">Sample Dataset</span>
+          <div id="global-toast" class="toast hidden" role="status" aria-live="polite"></div>
+        </div>
+      </header>
+
+      <!-- KPI Row -->
+      <section class="kpi-grid" aria-label="Dataset summary metrics">
+        <article class="kpi-card">
+          <div class="kpi-accent accent-indigo"></div>
+          <div class="kpi-label">Total Customers</div>
+          <div class="kpi-value" id="kpi-rows">—</div>
+          <div class="kpi-meta">Records profiled</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-accent accent-blue"></div>
+          <div class="kpi-label">Columns</div>
+          <div class="kpi-value" id="kpi-cols">—</div>
+          <div class="kpi-meta">Available features</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-accent accent-coral"></div>
+          <div class="kpi-label">Baseline Churn</div>
+          <div class="kpi-value" id="kpi-churn">—</div>
+          <div class="kpi-meta">Overall attrition rate</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-accent accent-amber"></div>
+          <div class="kpi-label">Missing Cells</div>
+          <div class="kpi-value" id="kpi-missing">—</div>
+          <div class="kpi-meta">Data completeness</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-accent accent-emerald"></div>
+          <div class="kpi-label">Duplicate Rows</div>
+          <div class="kpi-value" id="kpi-dupes">—</div>
+          <div class="kpi-meta">Quality audit</div>
+        </article>
+      </section>
+
+      <!-- Question Composer -->
+      <section class="composer-card">
+        <div class="composer-head">
+          <h2 class="composer-title">Ask your data a question</h2>
+          <span class="composer-pill">Verified DuckDB SQL</span>
+        </div>
+
+        <form id="analyze-form" class="question-form">
+          <div class="input-icon-wrap">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+            </svg>
+            <input
+              id="question-input"
+              class="text-input question-input"
+              type="text"
+              placeholder="e.g. Which contract type has the highest churn?"
+              value="Which contract type has the highest churn?"
+              aria-label="Business question"
+            />
+          </div>
+          <button id="analyze-btn" class="btn btn-primary" type="submit">
+            <span class="btn-text">Run Analysis</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <div class="chip-section">
+          <span class="chip-label">Try:</span>
+          <div id="example-chips" class="chip-row"></div>
+        </div>
+      </section>
+
+      <!-- Predictive ML Churn Risk Card -->
+      <section class="panel ml-panel" aria-label="Predictive ML churn risk scoring">
+        <div class="ml-header">
+          <div>
+            <div class="eyebrow">Predictive Analytics · scikit-learn</div>
+            <h2 class="composer-title">ML Churn Risk Predictor</h2>
+            <p class="ml-subtitle">
+              Trains a balanced Logistic Regression pipeline on your active dataset to score which current customers are most likely to leave next.
+            </p>
+          </div>
+          <button id="predict-btn" class="btn btn-primary" type="button">
+            <span>Train &amp; Predict</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <div id="ml-loading" class="loading-card hidden" role="status" aria-live="polite">
+          <div class="spinner" aria-hidden="true"></div>
+          <div>
+            <strong>Training churn risk model…</strong>
+            <p>Splitting 80/20 stratified data → Fitting pipeline → Scoring active customers</p>
+          </div>
+        </div>
+
+        <div id="ml-error" class="alert alert-error hidden"></div>
+
+        <div id="ml-results" class="ml-results hidden">
+          <div class="ml-metrics-grid">
+            <div class="ml-metric-card">
+              <span class="sim-metric-label">ROC-AUC</span>
+              <strong class="ml-metric-val sim-indigo" id="ml-auc">—</strong>
+              <span class="kpi-meta">Ranking quality</span>
+            </div>
+            <div class="ml-metric-card">
+              <span class="sim-metric-label">Accuracy</span>
+              <strong class="ml-metric-val" id="ml-acc">—</strong>
+              <span class="kpi-meta">Test set overall</span>
+            </div>
+            <div class="ml-metric-card">
+              <span class="sim-metric-label">Precision</span>
+              <strong class="ml-metric-val" id="ml-prec">—</strong>
+              <span class="kpi-meta">Predicted churners correct</span>
+            </div>
+            <div class="ml-metric-card">
+              <span class="sim-metric-label">Recall</span>
+              <strong class="ml-metric-val sim-emerald" id="ml-rec">—</strong>
+              <span class="kpi-meta">Actual churners caught</span>
+            </div>
+          </div>
+
+          <div class="ml-risk-strip">
+            <span class="ml-risk-title">Active Customer Risk Breakdown (<strong id="ml-active-total">0</strong>):</span>
+            <span class="risk-pill risk-high">High Risk (≥70%): <strong id="ml-risk-high">0</strong></span>
+            <span class="risk-pill risk-med">Medium (40–69%): <strong id="ml-risk-med">0</strong></span>
+            <span class="risk-pill risk-low">Low (&lt;40%): <strong id="ml-risk-low">0</strong></span>
+          </div>
+
+          <div id="ml-drivers-chart" class="chart-container ml-chart"></div>
+
+          <div class="ml-table-header">
+            <h3 class="sub-label">Top 15 Active Customers at Highest Churn Risk</h3>
+            <button id="export-risk-csv-btn" class="btn btn-xs-light" type="button">↓ At-Risk CSV</button>
+          </div>
+          <div class="table-wrap" id="ml-risk-table-wrap"></div>
+          <p class="sim-note" id="ml-meta-note"></p>
+        </div>
+      </section>
+
+      <!-- Dataset Inspector -->
+      <details class="panel collapsible-panel">
+        <summary class="panel-summary">
+          <span class="summary-left">
+            <span class="step-badge badge-subtle">DATA</span>
+            <span>Inspect Dataset Preview &amp; Schema Profile</span>
+          </span>
+        </summary>
+        <div class="panel-body">
+          <div class="tabs" role="tablist" aria-label="Dataset inspection views">
+            <button class="tab-btn active" role="tab" aria-selected="true" data-tab="preview" type="button">
+              Preview (Top 10)
+            </button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="schema" type="button">
+              Schema &amp; Quality
+            </button>
+          </div>
+          <div id="tab-preview" class="tab-panel active">
+            <div class="table-wrap" id="preview-table-wrap"></div>
+          </div>
+          <div id="tab-schema" class="tab-panel">
+            <div class="table-wrap" id="schema-table-wrap"></div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Loading State -->
+      <div id="loading-card" class="loading-card hidden" role="status" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <div>
+          <strong>Running verified analytical pipeline…</strong>
+          <p>Planning query → Executing DuckDB SQL → Auditing metrics → Rendering chart &amp; executive brief</p>
+        </div>
+      </div>
+
+      <!-- Results Section -->
+      <section id="results-section" class="results-section hidden" aria-label="Analysis results">
+        <!-- Executive Summary Strip -->
+        <div class="summary-strip">
+          <div class="summary-left-group">
+            <div id="strip-val-badge" class="badge"></div>
+            <span class="strip-metric">Query: <strong id="strip-exec-time">0 ms</strong></span>
+            <span class="strip-divider">·</span>
+            <span class="strip-metric">Rows: <strong id="strip-row-count">0</strong></span>
+            <span class="strip-divider">·</span>
+            <span class="strip-metric">Attempts: <strong id="strip-attempts">1</strong></span>
+          </div>
+          <div class="strip-actions">
+            <nav class="jump-links" aria-label="Jump to result section">
+              <a href="#sec-sql">SQL</a>
+              <a href="#sec-chart">Chart</a>
+              <a href="#sec-insight">Insight</a>
+              <a href="#sec-rec">Action Plan</a>
+            </nav>
+            <div class="export-btns">
+              <button id="export-csv-btn" class="btn btn-xs-light" type="button" title="Download query result as CSV">
+                ↓ CSV
+              </button>
+              <button id="export-report-btn" class="btn btn-xs-light" type="button" title="Print or save PDF executive report">
+                ⎙ Report
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 01 Visualization -->
+        <details id="sec-chart" class="panel collapsible-panel" open>
+          <summary class="panel-summary">
+            <span class="summary-left">
+              <span class="step-badge">01</span>
+              <span>Interactive Visualization</span>
+            </span>
+          </summary>
+          <div class="panel-body">
+            <div id="res-chart" class="chart-container"></div>
+            <p id="res-chart-empty" class="helper-text hidden">No chart generated for this result.</p>
+          </div>
+        </details>
+
+        <!-- 02 Key Insight -->
+        <details id="sec-insight" class="panel collapsible-panel" open>
+          <summary class="panel-summary">
+            <span class="summary-left">
+              <span class="step-badge">02</span>
+              <span>Key Business Insight</span>
+            </span>
+          </summary>
+          <div class="panel-body">
+            <div class="insight-grid">
+              <div class="callout callout-finding">
+                <div class="callout-tag tag-finding">Empirical Finding</div>
+                <p id="res-finding"></p>
+              </div>
+              <div class="callout callout-interp">
+                <div class="callout-tag tag-interp">Strategic Interpretation</div>
+                <p id="res-interpretation"></p>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 03 Strategic Recommendation -->
+        <details id="sec-rec" class="panel collapsible-panel" open>
+          <summary class="panel-summary">
+            <span class="summary-left">
+              <span class="step-badge">03</span>
+              <span>Strategic Business Recommendation</span>
+            </span>
+          </summary>
+          <div class="panel-body">
+            <div class="rec-card">
+              <div class="rec-grid">
+                <div class="rec-block">
+                  <span class="rec-label">Finding</span>
+                  <p id="rec-finding"></p>
+                </div>
+                <div class="rec-block">
+                  <span class="rec-label">Business Impact</span>
+                  <p id="rec-impact"></p>
+                </div>
+              </div>
+              <div class="rec-block rec-action-block">
+                <span class="rec-label">Recommended Action Plan</span>
+                <p id="rec-action" class="pre-line"></p>
+              </div>
+              <div class="rec-block rec-caveat">
+                <span class="rec-label">Caveats &amp; Assumptions</span>
+                <p id="rec-caveats"></p>
+              </div>
+            </div>
+
+            <!-- What-If Revenue Simulator -->
+            <div id="simulator-card" class="simulator-card hidden">
+              <div class="simulator-head">
+                <div>
+                  <span class="simulator-eyebrow">Interactive ROI Calculator</span>
+                  <h4 class="simulator-title">What-If Churn Reduction Simulator</h4>
+                </div>
+                <span class="simulator-pct-badge">
+                  -<strong id="sim-pct-value">5</strong>% churn
+                </span>
+              </div>
+              <div class="simulator-slider-row">
+                <span class="slider-bound">1%</span>
+                <input
+                  id="sim-slider"
+                  class="sim-slider"
+                  type="range"
+                  min="1"
+                  max="30"
+                  step="1"
+                  value="5"
+                  aria-label="Churn reduction percentage"
+                />
+                <span class="slider-bound">30%</span>
+              </div>
+              <div class="simulator-metrics">
+                <div class="sim-metric-box">
+                  <span class="sim-metric-label">Customers Retained</span>
+                  <strong class="sim-metric-val" id="sim-retained">—</strong>
+                </div>
+                <div class="sim-metric-box">
+                  <span class="sim-metric-label">Monthly Revenue Saved</span>
+                  <strong class="sim-metric-val sim-emerald" id="sim-monthly">—</strong>
+                </div>
+                <div class="sim-metric-box">
+                  <span class="sim-metric-label">Annual Revenue Impact</span>
+                  <strong class="sim-metric-val sim-indigo" id="sim-annual">—</strong>
+                </div>
+              </div>
+              <p class="sim-note" id="sim-note"></p>
+            </div>
+          </div>
+        </details>
+
+        <!-- 04 SQL Code -->
+        <details id="sec-sql" class="panel collapsible-panel" open>
+          <summary class="panel-summary">
+            <span class="summary-left">
+              <span class="step-badge">04</span>
+              <span>Interactive DuckDB SQL Editor</span>
+            </span>
+          </summary>
+          <div class="panel-body">
+            <div class="code-shell">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <span class="window-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span>query.sql · Editable (Ctrl+Enter to run)</span>
+                </div>
+                <div class="code-header-actions">
+                  <button id="reset-sql-btn" class="btn btn-xs" type="button">Reset</button>
+                  <button id="copy-sql-btn" class="btn btn-xs" type="button">Copy SQL</button>
+                  <button id="run-sql-btn" class="btn btn-xs btn-xs-primary" type="button">Run SQL →</button>
+                </div>
+              </div>
+              <textarea
+                id="res-sql"
+                class="sql-editor"
+                spellcheck="false"
+                rows="10"
+                aria-label="Editable DuckDB SQL query"
+              ></textarea>
+            </div>
+            <div id="sql-error-banner" class="alert alert-error hidden"></div>
+            <div class="meta-row">
+              <span>Execution Time: <strong id="res-exec-time">0 ms</strong></span>
+              <span>Attempts: <strong id="res-attempts">1</strong> (max retries: 3)</span>
+              <span>Table name: <strong>churn_data</strong></span>
+            </div>
+          </div>
+        </details>
+
+        <!-- 05 Execution Data Table -->
+        <details class="panel collapsible-panel" open>
+          <summary class="panel-summary">
+            <span class="summary-left">
+              <span class="step-badge">05</span>
+              <span>Query Result Table</span>
+            </span>
+          </summary>
+          <div class="panel-body">
+            <div class="table-wrap" id="res-table-wrap"></div>
+          </div>
+        </details>
+
+        <!-- 06 Validation Report -->
+        <details class="panel collapsible-panel" open>
+          <summary class="panel-summary">
+            <span class="summary-left">
+              <span class="step-badge">06</span>
+              <span>Automated Validation Audit</span>
+            </span>
+          </summary>
+          <div class="panel-body">
+            <div id="res-val-badge" class="badge"></div>
+            <ul id="res-val-checks" class="checks-list"></ul>
+            <div id="res-val-warnings" class="alert alert-warn hidden"></div>
+            <div id="res-val-issues" class="alert alert-error hidden"></div>
+          </div>
+        </details>
+
+        <!-- 07 Analysis Plan -->
+        <details class="panel collapsible-panel">
+          <summary class="panel-summary">
+            <span class="summary-left">
+              <span class="step-badge badge-subtle">07</span>
+              <span>Analysis Plan, Columns &amp; Assumptions</span>
+            </span>
+          </summary>
+          <div class="panel-body">
+            <p class="plan-question-line"><strong>Query:</strong> <span id="res-question"></span></p>
+            <p class="plan-objective-line"><strong>Objective:</strong> <span id="res-objective"></span></p>
+            <div class="two-col mt-md">
+              <div>
+                <h4 class="sub-label">Relevant Columns</h4>
+                <div id="res-columns" class="tag-list"></div>
+                <h4 class="sub-label mt-md">Target Metrics</h4>
+                <div id="res-metrics" class="tag-list"></div>
+                <h4 class="sub-label mt-md">Groupings</h4>
+                <div id="res-groupings" class="tag-list"></div>
+              </div>
+              <div>
+                <h4 class="sub-label">Analysis Steps</h4>
+                <ul id="res-steps" class="clean-list"></ul>
+                <h4 class="sub-label mt-md">Explicit Assumptions</h4>
+                <ul id="res-assumptions" class="clean-list italic-list"></ul>
+              </div>
+            </div>
+          </div>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

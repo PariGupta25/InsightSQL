@@ -1,0 +1,501 @@
+customerID,Plan,Contract,Region,tenure,MonthlyCharges,TotalCharges,SupportTickets,Churn
+SAAS-0001,Pro,Month-to-month,North America,15,77.65,1164.75,0,No
+SAAS-0002,Pro,One year,North America,6,79.15,474.9,2,Yes
+SAAS-0003,Basic,One year,Europe,15,33.53,502.95,1,No
+SAAS-0004,Pro,Month-to-month,Europe,18,77.95,1403.1,5,Yes
+SAAS-0005,Basic,Month-to-month,Asia-Pacific,39,30.03,1171.17,0,No
+SAAS-0006,Basic,Two year,North America,19,40.76,774.44,2,No
+SAAS-0007,Pro,One year,North America,15,89.69,1345.35,6,No
+SAAS-0008,Enterprise,Month-to-month,Europe,24,248.09,5954.16,1,No
+SAAS-0009,Pro,One year,North America,41,78.25,3208.25,3,No
+SAAS-0010,Basic,Two year,Europe,36,29.17,1050.12,1,No
+SAAS-0011,Basic,Two year,Asia-Pacific,26,30.09,782.34,0,No
+SAAS-0012,Enterprise,Month-to-month,Europe,26,261.81,6807.06,2,Yes
+SAAS-0013,Basic,One year,Europe,48,36.11,1733.28,4,Yes
+SAAS-0014,Basic,Two year,Europe,6,39.36,236.16,4,Yes
+SAAS-0015,Basic,One year,Europe,25,32.25,806.25,6,No
+SAAS-0016,Enterprise,Two year,North America,47,247.18,11617.46,4,No
+SAAS-0017,Pro,Month-to-month,North America,11,83.62,919.82,5,No
+SAAS-0018,Basic,Month-to-month,North America,7,41.54,290.78,1,No
+SAAS-0019,Pro,Month-to-month,Asia-Pacific,35,93.12,3259.2,5,No
+SAAS-0020,Pro,Month-to-month,North America,24,91.7,2200.8,4,Yes
+SAAS-0021,Basic,Two year,Latin America,6,38.91,233.46,4,No
+SAAS-0022,Pro,Month-to-month,Europe,36,78.14,2813.04,2,No
+SAAS-0023,Enterprise,Two year,Asia-Pacific,45,248.82,11196.9,1,No
+SAAS-0024,Pro,Month-to-month,Europe,8,79.71,637.68,0,Yes
+SAAS-0025,Pro,One year,North America,46,86.99,4001.54,0,No
+SAAS-0026,Enterprise,Month-to-month,North America,43,254.22,10931.46,2,No
+SAAS-0027,Enterprise,One year,North America,31,260.34,8070.54,0,No
+SAAS-0028,Basic,Month-to-month,Europe,47,26.03,1223.41,3,No
+SAAS-0029,Basic,One year,Asia-Pacific,7,29.72,208.04,0,No
+SAAS-0030,Basic,Month-to-month,North America,5,33.42,167.1,4,Yes
+SAAS-0031,Basic,Two year,Asia-Pacific,6,42.6,255.6,4,Yes
+SAAS-0032,Basic,Month-to-month,Europe,4,28.13,112.52,0,Yes
+SAAS-0033,Enterprise,One year,North America,45,263.19,11843.55,6,No
+SAAS-0034,Pro,Month-to-month,North America,4,86.0,344.0,2,No
+SAAS-0035,Basic,One year,Europe,34,27.99,951.66,6,Yes
+SAAS-0036,Basic,One year,Europe,16,32.67,522.72,5,No
+SAAS-0037,Pro,Month-to-month,North America,43,86.09,3701.87,2,No
+SAAS-0038,Basic,One year,North America,26,27.49,714.74,2,No
+SAAS-0039,Enterprise,Two year,North America,40,263.97,10558.8,6,Yes
+SAAS-0040,Basic,Month-to-month,Latin America,5,41.71,208.55,1,Yes
+SAAS-0041,Pro,One year,Europe,42,85.05,3572.1,3,No
+SAAS-0042,Enterprise,Month-to-month,Asia-Pacific,17,247.19,4202.23,0,No
+SAAS-0043,Basic,One year,Asia-Pacific,14,38.06,532.84,4,Yes
+SAAS-0044,Basic,Two year,North America,41,33.05,1355.05,1,Yes
+SAAS-0045,Pro,One year,North America,48,83.39,4002.72,3,No
+SAAS-0046,Basic,Two year,Europe,10,35.37,353.7,4,No
+SAAS-0047,Basic,Month-to-month,North America,3,42.08,126.24,0,Yes
+SAAS-0048,Basic,One year,Asia-Pacific,27,43.5,1174.5,3,No
+SAAS-0049,Basic,Month-to-month,Asia-Pacific,12,41.75,501.0,0,No
+SAAS-0050,Basic,Two year,Asia-Pacific,48,40.4,1939.2,1,No
+SAAS-0051,Basic,Two year,Asia-Pacific,15,28.79,431.85,5,Yes
+SAAS-0052,Pro,Two year,North America,43,78.67,3382.81,1,No
+SAAS-0053,Enterprise,Month-to-month,Europe,26,257.91,6705.66,4,Yes
+SAAS-0054,Basic,Two year,North America,38,43.29,1645.02,1,Yes
+SAAS-0055,Basic,One year,North America,39,43.7,1704.3,0,No
+SAAS-0056,Basic,Month-to-month,Europe,34,42.59,1448.06,2,No
+SAAS-0057,Pro,One year,North America,5,93.03,465.15,5,No
+SAAS-0058,Pro,Month-to-month,Latin America,33,80.88,2669.04,1,No
+SAAS-0059,Basic,Month-to-month,Europe,25,37.87,946.75,5,No
+SAAS-0060,Basic,Month-to-month,North America,19,28.99,550.81,3,No
+SAAS-0061,Basic,Month-to-month,Europe,33,33.99,1121.67,5,No
+SAAS-0062,Basic,Month-to-month,Europe,41,36.77,1507.57,0,No
+SAAS-0063,Basic,Month-to-month,Asia-Pacific,10,25.46,254.6,0,Yes
+SAAS-0064,Pro,Month-to-month,Europe,41,85.94,3523.54,3,No
+SAAS-0065,Basic,Month-to-month,Europe,7,39.79,278.53,0,No
+SAAS-0066,Pro,Month-to-month,Europe,8,83.67,669.36,4,No
+SAAS-0067,Enterprise,One year,Latin America,29,256.64,7442.56,3,No
+SAAS-0068,Pro,Month-to-month,Asia-Pacific,48,91.37,4385.76,1,No
+SAAS-0069,Pro,Month-to-month,Asia-Pacific,32,86.91,2781.12,1,Yes
+SAAS-0070,Basic,Month-to-month,North America,35,26.53,928.55,0,Yes
+SAAS-0071,Basic,Month-to-month,Europe,22,35.31,776.82,1,Yes
+SAAS-0072,Basic,Two year,Europe,45,25.37,1141.65,4,No
+SAAS-0073,Basic,Two year,North America,25,41.22,1030.5,5,No
+SAAS-0074,Pro,Month-to-month,Europe,15,84.28,1264.2,1,No
+SAAS-0075,Basic,One year,Asia-Pacific,47,28.14,1322.58,1,Yes
+SAAS-0076,Pro,Month-to-month,North America,37,87.6,3241.2,0,No
+SAAS-0077,Enterprise,Month-to-month,North America,21,249.02,5229.42,1,No
+SAAS-0078,Basic,One year,Asia-Pacific,17,40.86,694.62,2,No
+SAAS-0079,Basic,Two year,North America,5,39.84,199.2,3,No
+SAAS-0080,Enterprise,Month-to-month,North America,10,249.53,2495.3,2,Yes
+SAAS-0081,Enterprise,Month-to-month,North America,24,248.19,5956.56,2,No
+SAAS-0082,Basic,Two year,Latin America,7,36.0,252.0,5,No
+SAAS-0083,Enterprise,Month-to-month,Latin America,13,246.44,3203.72,3,No
+SAAS-0084,Basic,One year,Asia-Pacific,39,40.31,1572.09,3,No
+SAAS-0085,Basic,Month-to-month,Europe,5,34.61,173.05,1,No
+SAAS-0086,Pro,Month-to-month,Latin America,41,91.94,3769.54,1,Yes
+SAAS-0087,Basic,Month-to-month,Europe,40,40.36,1614.4,2,No
+SAAS-0088,Basic,One year,North America,16,40.78,652.48,0,No
+SAAS-0089,Basic,Month-to-month,Europe,25,31.39,784.75,2,Yes
+SAAS-0090,Basic,Month-to-month,North America,18,41.73,751.14,3,Yes
+SAAS-0091,Basic,Two year,North America,47,32.72,1537.84,2,No
+SAAS-0092,Basic,One year,Europe,2,26.77,53.54,0,No
+SAAS-0093,Basic,One year,Europe,34,31.53,1072.02,6,No
+SAAS-0094,Basic,Month-to-month,North America,15,27.29,409.35,0,Yes
+SAAS-0095,Pro,One year,North America,14,89.03,1246.42,1,No
+SAAS-0096,Pro,One year,Latin America,13,80.63,1048.19,1,No
+SAAS-0097,Pro,Month-to-month,North America,4,85.51,342.04,3,Yes
+SAAS-0098,Enterprise,Month-to-month,Asia-Pacific,37,250.4,9264.8,2,No
+SAAS-0099,Enterprise,Month-to-month,Asia-Pacific,8,260.62,2084.96,1,Yes
+SAAS-0100,Pro,Month-to-month,North America,37,93.03,3442.11,0,Yes
+SAAS-0101,Pro,Month-to-month,Europe,40,79.29,3171.6,2,No
+SAAS-0102,Basic,Two year,Latin America,20,35.8,716.0,0,No
+SAAS-0103,Basic,One year,Europe,17,37.55,638.35,0,Yes
+SAAS-0104,Basic,Month-to-month,Europe,39,33.93,1323.27,0,Yes
+SAAS-0105,Basic,Two year,North America,15,42.55,638.25,3,No
+SAAS-0106,Pro,Two year,Europe,35,79.27,2774.45,0,No
+SAAS-0107,Basic,Month-to-month,Asia-Pacific,39,39.23,1529.97,2,Yes
+SAAS-0108,Basic,One year,Europe,18,34.51,621.18,2,Yes
+SAAS-0109,Basic,Month-to-month,North America,17,25.49,433.33,0,No
+SAAS-0110,Enterprise,One year,North America,44,260.61,11466.84,2,No
+SAAS-0111,Basic,Month-to-month,Europe,18,28.45,512.1,2,No
+SAAS-0112,Basic,Month-to-month,North America,22,31.1,684.2,0,Yes
+SAAS-0113,Basic,Month-to-month,Europe,26,40.46,1051.96,2,No
+SAAS-0114,Basic,Month-to-month,Latin America,26,41.43,1077.18,4,Yes
+SAAS-0115,Enterprise,Month-to-month,North America,34,251.87,8563.58,3,No
+SAAS-0116,Pro,Month-to-month,Europe,19,83.32,1583.08,3,Yes
+SAAS-0117,Enterprise,One year,North America,11,250.9,2759.9,0,No
+SAAS-0118,Basic,Two year,North America,8,37.31,298.48,0,No
+SAAS-0119,Basic,One year,Europe,31,43.62,1352.22,0,No
+SAAS-0120,Basic,Two year,Europe,9,41.42,372.78,1,No
+SAAS-0121,Basic,Two year,Europe,1,30.37,30.37,1,No
+SAAS-0122,Enterprise,Month-to-month,North America,35,254.2,8897.0,1,No
+SAAS-0123,Basic,Two year,Asia-Pacific,45,29.54,1329.3,1,No
+SAAS-0124,Basic,Month-to-month,Europe,25,32.34,808.5,3,No
+SAAS-0125,Enterprise,Month-to-month,North America,33,263.34,8690.22,1,Yes
+SAAS-0126,Pro,Month-to-month,Latin America,1,88.73,88.73,1,No
+SAAS-0127,Basic,Month-to-month,Latin America,22,36.84,810.48,1,Yes
+SAAS-0128,Basic,One year,Europe,21,36.91,775.11,4,Yes
+SAAS-0129,Pro,One year,North America,44,92.5,4070.0,6,No
+SAAS-0130,Basic,Month-to-month,Europe,7,33.43,234.01,3,No
+SAAS-0131,Basic,One year,North America,24,33.18,796.32,0,No
+SAAS-0132,Pro,Month-to-month,North America,40,91.55,3662.0,2,Yes
+SAAS-0133,Enterprise,Month-to-month,Europe,17,253.73,4313.41,3,No
+SAAS-0134,Basic,Month-to-month,Europe,5,33.39,166.95,1,Yes
+SAAS-0135,Pro,Month-to-month,North America,20,78.79,1575.8,1,No
+SAAS-0136,Basic,One year,Europe,45,30.61,1377.45,6,No
+SAAS-0137,Basic,One year,Europe,48,43.5,2088.0,5,No
+SAAS-0138,Pro,Two year,Asia-Pacific,15,86.53,1297.95,1,No
+SAAS-0139,Pro,One year,Asia-Pacific,43,87.94,3781.42,0,No
+SAAS-0140,Pro,Month-to-month,Asia-Pacific,3,86.01,258.03,3,Yes
+SAAS-0141,Basic,One year,North America,9,39.94,359.46,4,Yes
+SAAS-0142,Pro,Month-to-month,North America,31,93.38,2894.78,1,No
+SAAS-0143,Pro,Month-to-month,North America,15,91.34,1370.1,3,No
+SAAS-0144,Enterprise,Two year,North America,26,245.26,6376.76,2,No
+SAAS-0145,Pro,One year,Europe,41,92.87,3807.67,0,No
+SAAS-0146,Basic,Two year,Europe,40,29.21,1168.4,0,No
+SAAS-0147,Enterprise,Month-to-month,Europe,9,245.86,2212.74,0,No
+SAAS-0148,Basic,Month-to-month,Europe,25,33.62,840.5,3,No
+SAAS-0149,Enterprise,Month-to-month,Asia-Pacific,10,261.82,2618.2,3,No
+SAAS-0150,Pro,Two year,North America,45,82.04,3691.8,1,No
+SAAS-0151,Enterprise,Month-to-month,Europe,35,262.13,9174.55,2,Yes
+SAAS-0152,Basic,Two year,Latin America,30,26.74,802.2,0,No
+SAAS-0153,Enterprise,Month-to-month,North America,9,259.95,2339.55,0,No
+SAAS-0154,Pro,One year,Asia-Pacific,15,81.24,1218.6,0,No
+SAAS-0155,Basic,Two year,North America,9,35.26,317.34,3,Yes
+SAAS-0156,Enterprise,Month-to-month,North America,16,256.19,4099.04,0,Yes
+SAAS-0157,Basic,Month-to-month,North America,5,34.05,170.25,3,Yes
+SAAS-0158,Basic,Month-to-month,Latin America,3,38.82,116.46,5,Yes
+SAAS-0159,Basic,One year,North America,31,41.1,1274.1,1,Yes
+SAAS-0160,Pro,Month-to-month,Asia-Pacific,21,86.56,1817.76,0,Yes
+SAAS-0161,Pro,Month-to-month,North America,39,85.08,3318.12,1,No
+SAAS-0162,Basic,One year,Asia-Pacific,42,41.68,1750.56,2,No
+SAAS-0163,Basic,Two year,Europe,30,32.58,977.4,3,No
+SAAS-0164,Basic,Month-to-month,Latin America,44,42.54,1871.76,0,No
+SAAS-0165,Basic,Month-to-month,Asia-Pacific,9,35.57,320.13,2,No
+SAAS-0166,Basic,Month-to-month,North America,43,42.88,1843.84,1,No
+SAAS-0167,Basic,Month-to-month,North America,7,35.98,251.86,0,No
+SAAS-0168,Basic,Month-to-month,Asia-Pacific,24,27.18,652.32,1,Yes
+SAAS-0169,Basic,One year,Asia-Pacific,40,36.66,1466.4,2,Yes
+SAAS-0170,Enterprise,Two year,North America,12,250.19,3002.28,3,No
+SAAS-0171,Basic,Month-to-month,North America,43,32.61,1402.23,0,No
+SAAS-0172,Basic,One year,North America,27,33.62,907.74,0,No
+SAAS-0173,Basic,Two year,Europe,4,27.96,111.84,3,Yes
+SAAS-0174,Basic,Month-to-month,Europe,39,33.4,1302.6,1,No
+SAAS-0175,Basic,Month-to-month,North America,44,36.27,1595.88,2,Yes
+SAAS-0176,Basic,Two year,North America,14,30.73,430.22,0,Yes
+SAAS-0177,Basic,Month-to-month,North America,48,33.18,1592.64,0,No
+SAAS-0178,Basic,One year,Europe,23,26.37,606.51,4,Yes
+SAAS-0179,Basic,Two year,Asia-Pacific,37,33.16,1226.92,1,No
+SAAS-0180,Basic,Month-to-month,Latin America,11,40.23,442.53,2,No
+SAAS-0181,Enterprise,Month-to-month,Asia-Pacific,16,253.28,4052.48,1,Yes
+SAAS-0182,Enterprise,One year,North America,11,246.45,2710.95,2,No
+SAAS-0183,Basic,One year,North America,42,40.49,1700.58,0,Yes
+SAAS-0184,Basic,One year,Asia-Pacific,42,26.43,1110.06,5,No
+SAAS-0185,Basic,One year,Europe,44,42.56,1872.64,2,No
+SAAS-0186,Pro,Two year,Europe,10,83.36,833.6,1,No
+SAAS-0187,Pro,One year,North America,5,80.9,404.5,1,Yes
+SAAS-0188,Pro,Month-to-month,Asia-Pacific,6,86.69,520.14,2,Yes
+SAAS-0189,Pro,One year,Asia-Pacific,29,92.27,2675.83,2,No
+SAAS-0190,Pro,Month-to-month,Latin America,29,76.97,2232.13,4,Yes
+SAAS-0191,Pro,Month-to-month,North America,16,88.44,1415.04,6,Yes
+SAAS-0192,Pro,Month-to-month,Latin America,25,82.77,2069.25,1,No
+SAAS-0193,Pro,One year,North America,7,85.6,599.2,1,No
+SAAS-0194,Enterprise,Two year,Europe,10,251.33,2513.3,2,No
+SAAS-0195,Basic,Two year,Europe,26,27.45,713.7,3,Yes
+SAAS-0196,Pro,One year,North America,9,87.73,789.57,4,No
+SAAS-0197,Pro,Month-to-month,Europe,28,84.66,2370.48,0,No
+SAAS-0198,Enterprise,Month-to-month,Asia-Pacific,13,249.3,3240.9,0,Yes
+SAAS-0199,Pro,Month-to-month,Asia-Pacific,48,91.79,4405.92,0,No
+SAAS-0200,Pro,Month-to-month,North America,11,78.44,862.84,3,No
+SAAS-0201,Enterprise,One year,North America,24,257.85,6188.4,0,No
+SAAS-0202,Basic,One year,Europe,35,29.54,1033.9,6,No
+SAAS-0203,Enterprise,Month-to-month,Europe,37,263.7,9756.9,1,No
+SAAS-0204,Basic,Month-to-month,Latin America,13,40.22,522.86,0,Yes
+SAAS-0205,Pro,Two year,Europe,7,88.52,619.64,2,No
+SAAS-0206,Basic,Month-to-month,Europe,33,27.8,917.4,1,No
+SAAS-0207,Basic,Month-to-month,North America,2,32.88,65.76,1,Yes
+SAAS-0208,Basic,Month-to-month,North America,21,42.69,896.49,4,Yes
+SAAS-0209,Pro,Month-to-month,North America,31,88.23,2735.13,0,No
+SAAS-0210,Basic,Month-to-month,North America,17,29.1,494.7,0,No
+SAAS-0211,Pro,Month-to-month,Asia-Pacific,16,80.72,1291.52,0,No
+SAAS-0212,Pro,Month-to-month,North America,32,86.34,2762.88,0,No
+SAAS-0213,Basic,Month-to-month,Europe,40,31.7,1268.0,2,Yes
+SAAS-0214,Pro,Month-to-month,North America,34,85.34,2901.56,3,No
+SAAS-0215,Basic,Two year,North America,25,43.64,1091.0,1,Yes
+SAAS-0216,Pro,Month-to-month,Asia-Pacific,41,76.97,3155.77,2,No
+SAAS-0217,Basic,Month-to-month,North America,42,28.33,1189.86,3,No
+SAAS-0218,Pro,One year,Asia-Pacific,5,88.6,443.0,5,Yes
+SAAS-0219,Basic,One year,Asia-Pacific,21,42.73,897.33,2,No
+SAAS-0220,Pro,Month-to-month,Asia-Pacific,13,80.44,1045.72,4,Yes
+SAAS-0221,Pro,Month-to-month,Asia-Pacific,28,91.9,2573.2,3,No
+SAAS-0222,Basic,Two year,Europe,32,31.98,1023.36,3,No
+SAAS-0223,Basic,Month-to-month,Europe,12,35.36,424.32,1,Yes
+SAAS-0224,Pro,Month-to-month,Europe,28,78.17,2188.76,1,No
+SAAS-0225,Pro,Two year,Europe,28,80.22,2246.16,6,No
+SAAS-0226,Basic,One year,North America,48,37.91,1819.68,5,Yes
+SAAS-0227,Pro,One year,North America,5,79.48,397.4,2,Yes
+SAAS-0228,Enterprise,Month-to-month,North America,29,263.03,7627.87,1,No
+SAAS-0229,Pro,Month-to-month,North America,42,80.3,3372.6,6,Yes
+SAAS-0230,Basic,Month-to-month,Latin America,8,29.97,239.76,1,Yes
+SAAS-0231,Enterprise,Month-to-month,Latin America,32,248.8,7961.6,0,Yes
+SAAS-0232,Basic,One year,Latin America,44,43.38,1908.72,6,No
+SAAS-0233,Pro,Month-to-month,North America,20,91.18,1823.6,3,No
+SAAS-0234,Pro,One year,Europe,8,93.72,749.76,3,No
+SAAS-0235,Basic,Month-to-month,Europe,30,40.27,1208.1,2,No
+SAAS-0236,Basic,Month-to-month,Latin America,47,34.09,1602.23,1,No
+SAAS-0237,Pro,Month-to-month,North America,5,83.55,417.75,3,Yes
+SAAS-0238,Enterprise,One year,Europe,12,259.59,3115.08,0,No
+SAAS-0239,Enterprise,Two year,Europe,20,248.13,4962.6,1,No
+SAAS-0240,Basic,Two year,Asia-Pacific,6,29.76,178.56,2,No
+SAAS-0241,Basic,Month-to-month,Europe,33,37.18,1226.94,2,No
+SAAS-0242,Basic,One year,Latin America,22,41.01,902.22,2,No
+SAAS-0243,Basic,Month-to-month,Europe,37,30.03,1111.11,0,No
+SAAS-0244,Pro,Month-to-month,Asia-Pacific,35,80.5,2817.5,5,No
+SAAS-0245,Pro,One year,North America,5,88.08,440.4,0,No
+SAAS-0246,Basic,Month-to-month,North America,46,31.07,1429.22,6,Yes
+SAAS-0247,Basic,One year,Europe,7,31.06,217.42,1,Yes
+SAAS-0248,Basic,Month-to-month,North America,25,41.42,1035.5,1,No
+SAAS-0249,Enterprise,Two year,Latin America,47,250.94,11794.18,3,No
+SAAS-0250,Pro,Month-to-month,North America,2,76.71,153.42,1,Yes
+SAAS-0251,Basic,One year,North America,19,34.4,653.6,4,No
+SAAS-0252,Basic,Month-to-month,Asia-Pacific,28,27.54,771.12,1,Yes
+SAAS-0253,Basic,Month-to-month,North America,36,28.7,1033.2,2,Yes
+SAAS-0254,Pro,One year,North America,40,87.93,3517.2,0,No
+SAAS-0255,Basic,One year,North America,24,39.34,944.16,0,No
+SAAS-0256,Pro,Month-to-month,North America,22,90.28,1986.16,2,Yes
+SAAS-0257,Enterprise,Month-to-month,Latin America,21,248.09,5209.89,6,No
+SAAS-0258,Basic,Month-to-month,Asia-Pacific,35,34.31,1200.85,2,No
+SAAS-0259,Basic,Month-to-month,North America,27,36.09,974.43,3,No
+SAAS-0260,Pro,Month-to-month,Europe,42,89.88,3774.96,3,No
+SAAS-0261,Pro,One year,North America,41,88.7,3636.7,3,No
+SAAS-0262,Pro,Month-to-month,Europe,45,77.09,3469.05,0,No
+SAAS-0263,Basic,One year,Europe,40,42.49,1699.6,4,No
+SAAS-0264,Basic,Month-to-month,North America,21,43.96,923.16,2,Yes
+SAAS-0265,Enterprise,Month-to-month,Europe,35,251.73,8810.55,3,No
+SAAS-0266,Pro,One year,Europe,13,93.19,1211.47,1,No
+SAAS-0267,Enterprise,Two year,Asia-Pacific,46,248.94,11451.24,3,No
+SAAS-0268,Basic,Two year,Asia-Pacific,18,30.47,548.46,2,No
+SAAS-0269,Enterprise,Month-to-month,North America,10,250.52,2505.2,1,No
+SAAS-0270,Basic,Month-to-month,North America,31,29.07,901.17,4,Yes
+SAAS-0271,Pro,Month-to-month,North America,48,86.15,4135.2,0,No
+SAAS-0272,Pro,One year,North America,27,81.28,2194.56,2,No
+SAAS-0273,Basic,Two year,Latin America,11,32.73,360.03,5,No
+SAAS-0274,Basic,Month-to-month,Latin America,21,30.42,638.82,0,No
+SAAS-0275,Pro,Month-to-month,Asia-Pacific,3,92.35,277.05,0,No
+SAAS-0276,Basic,Two year,Latin America,26,39.97,1039.22,0,No
+SAAS-0277,Enterprise,Month-to-month,North America,20,255.79,5115.8,0,No
+SAAS-0278,Basic,Two year,Europe,32,41.9,1340.8,0,No
+SAAS-0279,Basic,Two year,North America,47,33.72,1584.84,1,No
+SAAS-0280,Pro,One year,Europe,13,78.33,1018.29,4,No
+SAAS-0281,Pro,Month-to-month,North America,43,76.81,3302.83,6,Yes
+SAAS-0282,Enterprise,Month-to-month,North America,29,259.32,7520.28,5,Yes
+SAAS-0283,Pro,Month-to-month,Europe,45,79.49,3577.05,3,No
+SAAS-0284,Basic,One year,Latin America,46,39.63,1822.98,3,No
+SAAS-0285,Enterprise,Month-to-month,North America,9,254.09,2286.81,1,No
+SAAS-0286,Basic,One year,Latin America,35,40.24,1408.4,4,No
+SAAS-0287,Pro,One year,Asia-Pacific,34,83.49,2838.66,3,Yes
+SAAS-0288,Pro,Month-to-month,Europe,33,78.84,2601.72,2,Yes
+SAAS-0289,Enterprise,Month-to-month,Europe,46,256.08,11779.68,0,No
+SAAS-0290,Pro,Month-to-month,Europe,30,85.71,2571.3,2,No
+SAAS-0291,Basic,Month-to-month,North America,1,39.17,39.17,2,Yes
+SAAS-0292,Basic,Month-to-month,Latin America,5,43.74,218.7,2,Yes
+SAAS-0293,Basic,Month-to-month,Europe,47,37.27,1751.69,1,No
+SAAS-0294,Basic,Two year,Latin America,25,26.52,663.0,6,No
+SAAS-0295,Basic,Two year,North America,35,32.47,1136.45,0,No
+SAAS-0296,Pro,One year,Latin America,30,87.8,2634.0,2,No
+SAAS-0297,Pro,Month-to-month,North America,18,78.58,1414.44,4,No
+SAAS-0298,Basic,One year,Europe,2,29.57,59.14,0,No
+SAAS-0299,Basic,One year,Asia-Pacific,16,39.07,625.12,1,Yes
+SAAS-0300,Basic,Two year,North America,33,43.88,1448.04,0,No
+SAAS-0301,Pro,One year,Asia-Pacific,21,79.5,1669.5,4,No
+SAAS-0302,Pro,Month-to-month,North America,36,93.02,3348.72,4,No
+SAAS-0303,Pro,Month-to-month,Europe,23,92.89,2136.47,3,No
+SAAS-0304,Basic,Month-to-month,North America,25,28.49,712.25,2,Yes
+SAAS-0305,Basic,Two year,North America,30,42.38,1271.4,2,No
+SAAS-0306,Pro,Month-to-month,North America,14,81.27,1137.78,0,No
+SAAS-0307,Basic,Month-to-month,Asia-Pacific,4,30.1,120.4,3,Yes
+SAAS-0308,Enterprise,Month-to-month,Asia-Pacific,47,257.76,12114.72,0,No
+SAAS-0309,Enterprise,Month-to-month,Latin America,14,262.81,3679.34,6,Yes
+SAAS-0310,Enterprise,Month-to-month,North America,39,258.37,10076.43,1,No
+SAAS-0311,Basic,Month-to-month,Europe,42,31.83,1336.86,1,No
+SAAS-0312,Basic,Month-to-month,Latin America,31,39.47,1223.57,1,Yes
+SAAS-0313,Basic,Month-to-month,Asia-Pacific,48,27.77,1332.96,1,No
+SAAS-0314,Pro,Month-to-month,North America,22,79.37,1746.14,2,Yes
+SAAS-0315,Pro,Two year,North America,32,93.36,2987.52,2,No
+SAAS-0316,Basic,One year,North America,47,35.38,1662.86,0,No
+SAAS-0317,Enterprise,Two year,Europe,5,262.96,1314.8,3,No
+SAAS-0318,Basic,Two year,North America,46,27.87,1282.02,0,No
+SAAS-0319,Basic,One year,Latin America,31,37.53,1163.43,0,No
+SAAS-0320,Basic,Month-to-month,Asia-Pacific,35,43.57,1524.95,0,No
+SAAS-0321,Pro,Two year,Latin America,7,92.44,647.08,2,No
+SAAS-0322,Pro,Month-to-month,North America,26,76.5,1989.0,5,Yes
+SAAS-0323,Basic,One year,North America,6,37.42,224.52,4,No
+SAAS-0324,Basic,Month-to-month,Europe,4,37.1,148.4,3,Yes
+SAAS-0325,Pro,One year,North America,7,92.0,644.0,5,Yes
+SAAS-0326,Enterprise,One year,Europe,18,245.88,4425.84,0,No
+SAAS-0327,Enterprise,One year,North America,21,245.3,5151.3,0,No
+SAAS-0328,Pro,Two year,Latin America,20,78.09,1561.8,0,No
+SAAS-0329,Basic,Two year,North America,48,27.66,1327.68,6,No
+SAAS-0330,Pro,Two year,North America,28,79.41,2223.48,0,No
+SAAS-0331,Pro,One year,Latin America,21,75.56,1586.76,1,No
+SAAS-0332,Basic,Month-to-month,Latin America,28,28.53,798.84,2,Yes
+SAAS-0333,Pro,Month-to-month,North America,5,76.56,382.8,0,No
+SAAS-0334,Pro,One year,North America,7,76.74,537.18,5,No
+SAAS-0335,Pro,Month-to-month,North America,28,83.53,2338.84,2,No
+SAAS-0336,Basic,Month-to-month,North America,39,39.9,1556.1,4,Yes
+SAAS-0337,Basic,One year,Asia-Pacific,36,42.2,1519.2,6,No
+SAAS-0338,Basic,Month-to-month,North America,20,30.1,602.0,0,Yes
+SAAS-0339,Basic,Month-to-month,Asia-Pacific,24,29.78,714.72,0,No
+SAAS-0340,Pro,Month-to-month,North America,20,75.13,1502.6,1,No
+SAAS-0341,Basic,Two year,Europe,28,40.49,1133.72,4,No
+SAAS-0342,Basic,Month-to-month,Latin America,13,34.1,443.3,0,Yes
+SAAS-0343,Basic,One year,Europe,37,39.86,1474.82,1,No
+SAAS-0344,Pro,Month-to-month,Latin America,13,86.25,1121.25,2,No
+SAAS-0345,Pro,Two year,Europe,46,78.98,3633.08,3,No
+SAAS-0346,Basic,Two year,Asia-Pacific,44,34.49,1517.56,2,No
+SAAS-0347,Pro,One year,Asia-Pacific,5,83.53,417.65,2,No
+SAAS-0348,Pro,Two year,Asia-Pacific,27,85.33,2303.91,3,No
+SAAS-0349,Enterprise,Month-to-month,Europe,6,247.08,1482.48,0,No
+SAAS-0350,Basic,One year,Europe,42,37.87,1590.54,1,No
+SAAS-0351,Enterprise,Month-to-month,North America,17,249.22,4236.74,3,No
+SAAS-0352,Pro,Month-to-month,North America,30,89.67,2690.1,2,No
+SAAS-0353,Basic,Month-to-month,North America,27,42.49,1147.23,0,No
+SAAS-0354,Pro,Month-to-month,North America,14,84.9,1188.6,1,Yes
+SAAS-0355,Pro,Month-to-month,North America,3,90.39,271.17,0,No
+SAAS-0356,Pro,One year,North America,48,79.63,3822.24,0,No
+SAAS-0357,Pro,Two year,North America,26,86.97,2261.22,0,No
+SAAS-0358,Basic,One year,Asia-Pacific,29,36.25,1051.25,1,No
+SAAS-0359,Basic,One year,Asia-Pacific,5,35.97,179.85,3,No
+SAAS-0360,Basic,Month-to-month,North America,43,41.39,1779.77,2,No
+SAAS-0361,Pro,One year,Europe,23,81.69,1878.87,1,Yes
+SAAS-0362,Pro,Two year,Latin America,38,76.61,2911.18,0,No
+SAAS-0363,Basic,Month-to-month,Europe,33,32.38,1068.54,2,No
+SAAS-0364,Basic,Month-to-month,Europe,42,42.68,1792.56,0,Yes
+SAAS-0365,Basic,Month-to-month,Asia-Pacific,40,26.02,1040.8,1,Yes
+SAAS-0366,Basic,Two year,Latin America,33,37.41,1234.53,1,No
+SAAS-0367,Pro,Month-to-month,North America,37,75.59,2796.83,3,No
+SAAS-0368,Basic,Month-to-month,North America,30,35.75,1072.5,3,No
+SAAS-0369,Pro,One year,North America,35,90.64,3172.4,1,No
+SAAS-0370,Basic,One year,Europe,28,26.95,754.6,4,No
+SAAS-0371,Basic,Two year,Europe,23,41.38,951.74,0,No
+SAAS-0372,Basic,Two year,North America,48,36.17,1736.16,1,No
+SAAS-0373,Pro,Month-to-month,North America,14,90.46,1266.44,4,Yes
+SAAS-0374,Pro,One year,North America,46,80.56,3705.76,2,No
+SAAS-0375,Pro,Two year,Asia-Pacific,9,93.29,839.61,3,No
+SAAS-0376,Enterprise,Two year,North America,9,249.74,2247.66,3,No
+SAAS-0377,Pro,One year,Europe,37,87.02,3219.74,2,No
+SAAS-0378,Basic,One year,Asia-Pacific,26,34.8,904.8,1,No
+SAAS-0379,Basic,Two year,North America,1,41.51,41.51,4,Yes
+SAAS-0380,Enterprise,One year,Europe,5,260.12,1300.6,1,No
+SAAS-0381,Pro,Month-to-month,North America,19,81.42,1546.98,2,No
+SAAS-0382,Basic,Month-to-month,Europe,4,25.87,103.48,2,No
+SAAS-0383,Basic,Two year,North America,30,25.01,750.3,5,Yes
+SAAS-0384,Pro,Month-to-month,Europe,11,91.61,1007.71,4,Yes
+SAAS-0385,Basic,Month-to-month,Europe,42,28.14,1181.88,1,Yes
+SAAS-0386,Pro,Month-to-month,Europe,46,76.81,3533.26,0,Yes
+SAAS-0387,Pro,Month-to-month,Europe,1,88.22,88.22,4,No
+SAAS-0388,Basic,Month-to-month,North America,25,26.7,667.5,4,Yes
+SAAS-0389,Basic,Month-to-month,North America,9,37.19,334.71,3,Yes
+SAAS-0390,Pro,One year,North America,23,88.73,2040.79,2,Yes
+SAAS-0391,Basic,One year,Asia-Pacific,6,42.04,252.24,0,Yes
+SAAS-0392,Pro,Month-to-month,Europe,9,79.71,717.39,2,Yes
+SAAS-0393,Pro,One year,North America,45,75.51,3397.95,4,No
+SAAS-0394,Basic,One year,North America,26,30.62,796.12,0,No
+SAAS-0395,Enterprise,Month-to-month,North America,32,257.12,8227.84,0,No
+SAAS-0396,Basic,Month-to-month,North America,25,41.36,1034.0,2,Yes
+SAAS-0397,Pro,One year,Latin America,5,75.32,376.6,0,Yes
+SAAS-0398,Basic,Month-to-month,Asia-Pacific,33,30.44,1004.52,3,No
+SAAS-0399,Basic,Month-to-month,Europe,35,36.7,1284.5,1,Yes
+SAAS-0400,Pro,Month-to-month,Asia-Pacific,35,81.21,2842.35,2,No
+SAAS-0401,Pro,One year,North America,28,88.87,2488.36,4,Yes
+SAAS-0402,Basic,Month-to-month,Europe,39,26.05,1015.95,3,No
+SAAS-0403,Basic,Month-to-month,North America,1,28.11,28.11,5,Yes
+SAAS-0404,Pro,One year,North America,9,89.25,803.25,4,No
+SAAS-0405,Basic,Two year,North America,28,30.17,844.76,0,No
+SAAS-0406,Pro,Month-to-month,Europe,24,76.05,1825.2,4,Yes
+SAAS-0407,Basic,One year,Asia-Pacific,44,38.73,1704.12,0,No
+SAAS-0408,Basic,Two year,North America,31,31.92,989.52,5,Yes
+SAAS-0409,Enterprise,Month-to-month,Asia-Pacific,46,259.07,11917.22,1,No
+SAAS-0410,Basic,One year,North America,5,35.86,179.3,0,No
+SAAS-0411,Basic,Month-to-month,Europe,3,43.13,129.39,0,Yes
+SAAS-0412,Basic,Two year,North America,36,33.68,1212.48,1,No
+SAAS-0413,Pro,One year,North America,24,86.24,2069.76,2,No
+SAAS-0414,Basic,Two year,Asia-Pacific,16,27.86,445.76,5,Yes
+SAAS-0415,Pro,One year,Europe,1,93.07,93.07,0,No
+SAAS-0416,Pro,One year,North America,34,93.68,3185.12,1,No
+SAAS-0417,Enterprise,Month-to-month,North America,3,262.5,787.5,4,Yes
+SAAS-0418,Pro,Month-to-month,Latin America,6,86.03,516.18,2,No
+SAAS-0419,Basic,One year,North America,43,43.32,1862.76,0,No
+SAAS-0420,Basic,Two year,Asia-Pacific,48,31.2,1497.6,1,No
+SAAS-0421,Enterprise,Month-to-month,Asia-Pacific,7,247.95,1735.65,0,No
+SAAS-0422,Basic,Month-to-month,Latin America,14,33.59,470.26,1,No
+SAAS-0423,Basic,Two year,North America,46,38.24,1759.04,0,No
+SAAS-0424,Basic,Month-to-month,North America,23,32.53,748.19,0,Yes
+SAAS-0425,Pro,Month-to-month,Latin America,29,85.56,2481.24,2,Yes
+SAAS-0426,Basic,One year,North America,4,40.78,163.12,6,Yes
+SAAS-0427,Pro,Month-to-month,Europe,42,76.6,3217.2,2,No
+SAAS-0428,Basic,Two year,North America,42,33.43,1404.06,0,No
+SAAS-0429,Pro,Month-to-month,North America,30,75.96,2278.8,5,Yes
+SAAS-0430,Pro,Month-to-month,North America,28,78.28,2191.84,0,Yes
+SAAS-0431,Basic,Two year,North America,40,36.72,1468.8,2,No
+SAAS-0432,Enterprise,Month-to-month,North America,25,247.61,6190.25,0,No
+SAAS-0433,Pro,One year,Asia-Pacific,2,93.8,187.6,3,Yes
+SAAS-0434,Pro,Month-to-month,Latin America,33,81.11,2676.63,1,Yes
+SAAS-0435,Pro,Month-to-month,Asia-Pacific,18,76.11,1369.98,6,Yes
+SAAS-0436,Pro,Two year,Latin America,7,79.71,557.97,0,No
+SAAS-0437,Pro,One year,Asia-Pacific,15,85.94,1289.1,6,Yes
+SAAS-0438,Enterprise,Two year,North America,16,256.26,4100.16,4,No
+SAAS-0439,Enterprise,Month-to-month,Asia-Pacific,37,255.71,9461.27,2,Yes
+SAAS-0440,Enterprise,Two year,Europe,20,248.34,4966.8,0,No
+SAAS-0441,Pro,Month-to-month,Europe,22,92.44,2033.68,0,Yes
+SAAS-0442,Pro,Two year,Asia-Pacific,21,76.13,1598.73,0,No
+SAAS-0443,Basic,Month-to-month,Europe,24,43.25,1038.0,1,No
+SAAS-0444,Basic,Month-to-month,North America,9,43.54,391.86,3,Yes
+SAAS-0445,Pro,Month-to-month,North America,46,93.41,4296.86,3,No
+SAAS-0446,Pro,Month-to-month,Europe,12,82.19,986.28,3,Yes
+SAAS-0447,Basic,Month-to-month,Asia-Pacific,37,32.44,1200.28,6,No
+SAAS-0448,Basic,One year,Latin America,40,29.2,1168.0,2,No
+SAAS-0449,Basic,One year,North America,21,28.19,591.99,4,Yes
+SAAS-0450,Pro,One year,Asia-Pacific,29,75.22,2181.38,0,No
+SAAS-0451,Basic,One year,Asia-Pacific,4,32.33,129.32,3,No
+SAAS-0452,Enterprise,Month-to-month,North America,35,252.13,8824.55,4,No
+SAAS-0453,Pro,One year,North America,29,76.4,2215.6,4,No
+SAAS-0454,Basic,Two year,North America,11,41.87,460.57,0,Yes
+SAAS-0455,Enterprise,Two year,North America,40,261.97,10478.8,3,No
+SAAS-0456,Pro,One year,Europe,4,76.92,307.68,0,Yes
+SAAS-0457,Pro,One year,Asia-Pacific,17,87.55,1488.35,1,Yes
+SAAS-0458,Basic,Month-to-month,Europe,4,31.86,127.44,1,Yes
+SAAS-0459,Pro,One year,North America,2,78.93,157.86,2,No
+SAAS-0460,Basic,Month-to-month,Asia-Pacific,31,34.29,1062.99,3,Yes
+SAAS-0461,Pro,Month-to-month,Asia-Pacific,24,78.55,1885.2,0,No
+SAAS-0462,Basic,Two year,Europe,10,39.29,392.9,3,Yes
+SAAS-0463,Basic,Month-to-month,Latin America,38,29.32,1114.16,0,Yes
+SAAS-0464,Pro,Two year,Europe,31,85.88,2662.28,0,No
+SAAS-0465,Basic,Two year,North America,37,42.11,1558.07,4,No
+SAAS-0466,Pro,Month-to-month,Asia-Pacific,12,93.03,1116.36,0,Yes
+SAAS-0467,Basic,Month-to-month,North America,44,33.27,1463.88,6,No
+SAAS-0468,Pro,Month-to-month,Latin America,5,76.65,383.25,2,Yes
+SAAS-0469,Enterprise,Month-to-month,Latin America,1,259.94,259.94,2,No
+SAAS-0470,Basic,Month-to-month,North America,38,36.07,1370.66,6,Yes
+SAAS-0471,Basic,One year,Asia-Pacific,35,41.72,1460.2,4,Yes
+SAAS-0472,Pro,One year,Europe,12,80.23,962.76,0,No
+SAAS-0473,Pro,Month-to-month,Asia-Pacific,22,88.12,1938.64,0,No
+SAAS-0474,Basic,Month-to-month,North America,20,30.91,618.2,4,No
+SAAS-0475,Pro,Two year,North America,20,93.51,1870.2,1,No
+SAAS-0476,Basic,Month-to-month,Europe,13,33.39,434.07,5,Yes
+SAAS-0477,Basic,Month-to-month,North America,4,34.79,139.16,0,Yes
+SAAS-0478,Pro,Month-to-month,Asia-Pacific,37,75.55,2795.35,0,No
+SAAS-0479,Pro,Month-to-month,Europe,24,88.39,2121.36,1,No
+SAAS-0480,Pro,One year,North America,2,79.6,159.2,2,No
+SAAS-0481,Enterprise,Month-to-month,Europe,23,248.11,5706.53,4,No
+SAAS-0482,Pro,Month-to-month,North America,11,91.22,1003.42,3,Yes
+SAAS-0483,Basic,Month-to-month,North America,42,32.78,1376.76,0,No
+SAAS-0484,Pro,Month-to-month,Latin America,42,78.29,3288.18,4,Yes
+SAAS-0485,Pro,Two year,Asia-Pacific,46,87.21,4011.66,1,No
+SAAS-0486,Basic,Month-to-month,Europe,44,34.89,1535.16,2,No
+SAAS-0487,Basic,Two year,Latin America,24,35.67,856.08,2,No
+SAAS-0488,Pro,Month-to-month,North America,18,87.17,1569.06,4,Yes
+SAAS-0489,Pro,Two year,North America,10,84.83,848.3,0,Yes
+SAAS-0490,Enterprise,Two year,Europe,21,257.93,5416.53,3,No
+SAAS-0491,Enterprise,Month-to-month,Europe,25,259.0,6475.0,2,No
+SAAS-0492,Pro,Month-to-month,Asia-Pacific,44,85.16,3747.04,3,No
+SAAS-0493,Pro,Month-to-month,Asia-Pacific,43,91.65,3940.95,0,Yes
+SAAS-0494,Basic,Month-to-month,Asia-Pacific,12,42.99,515.88,4,Yes
+SAAS-0495,Basic,Month-to-month,Asia-Pacific,27,39.97,1079.19,1,Yes
+SAAS-0496,Basic,Two year,Europe,41,36.09,1479.69,5,Yes
+SAAS-0497,Enterprise,Month-to-month,Asia-Pacific,25,255.07,6376.75,1,No
+SAAS-0498,Basic,Two year,North America,37,41.96,1552.52,6,Yes
+SAAS-0499,Enterprise,Month-to-month,North America,22,256.99,5653.78,0,No
+SAAS-0500,Basic,Month-to-month,Asia-Pacific,11,35.95,395.45,0,No
