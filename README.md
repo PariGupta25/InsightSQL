@@ -2,6 +2,9 @@
 
 A web app for **customer churn analytics**. Upload a customer CSV (or use the built-in sample data), ask a question in plain English, and get real SQL results, charts, business recommendations, and churn risk predictions.
 
+**Live Demo:** https://insightsql-bab7.onrender.com
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-46E3B7.svg)](https://insightsql-bab7.onrender.com)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![FastAPI](https://img.shields.io/badge/backend-FastAPI-009688.svg)](https://fastapi.tiangolo.com/)
 [![DuckDB](https://img.shields.io/badge/SQL-DuckDB-yellow.svg)](https://duckdb.org/)
